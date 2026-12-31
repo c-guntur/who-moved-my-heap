@@ -42,6 +42,13 @@ public class EscapeAnalysisLazyBenchmark
     }
 
     @Benchmark
+    public boolean ecLazyAnySatisfy()
+    {
+        return ecList.asLazy()
+                .anySatisfy(each -> each.equals(test));
+    }
+
+    @Benchmark
     public boolean jdkAllMatch()
     {
         return jdkList.stream()
@@ -49,10 +56,24 @@ public class EscapeAnalysisLazyBenchmark
     }
 
     @Benchmark
+    public boolean ecLazyAllSatisfy()
+    {
+        return ecList.asLazy()
+                .allSatisfy(each -> each < test);
+    }
+
+    @Benchmark
     public boolean jdkNoneMatch()
     {
         return jdkList.stream()
                 .allMatch(each -> each > test);
+    }
+
+    @Benchmark
+    public boolean ecLazyNoneSatisfy()
+    {
+        return ecList.asLazy()
+                .noneSatisfy(each -> each > test);
     }
 
     @Benchmark
@@ -65,39 +86,18 @@ public class EscapeAnalysisLazyBenchmark
     }
 
     @Benchmark
+    public Integer ecLazyDetect()
+    {
+        return ecList.asLazy()
+                .detect(each -> each.equals(test));
+    }
+
+    @Benchmark
     public long jdkCount()
     {
         return jdkList.stream()
                 .filter(each -> each.equals(test))
                 .count();
-    }
-
-    @Benchmark
-    public boolean ecLazyAnySatisfy()
-    {
-        return ecList.asLazy()
-                .anySatisfy(each -> each.equals(test));
-    }
-
-    @Benchmark
-    public boolean ecLazyAllSatisfy()
-    {
-        return ecList.asLazy()
-                .allSatisfy(each -> each < test);
-    }
-
-    @Benchmark
-    public boolean ecLazyNoneSatisfy()
-    {
-        return ecList.asLazy()
-                .noneSatisfy(each -> each > test);
-    }
-
-    @Benchmark
-    public Integer ecLazyDetect()
-    {
-        return ecList.asLazy()
-                .detect(each -> each.equals(test));
     }
 
     @Benchmark
