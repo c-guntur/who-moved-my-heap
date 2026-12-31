@@ -29,66 +29,81 @@ public class EscapeAnalysisLazyBenchmark
     @Param({"500"})
     int test;
 
-    private final List<Integer> jdkList = List.copyOf(Interval.oneTo(COUNT));
-    private final ImmutableList<Integer> ecList = Interval.oneTo(COUNT).toImmutableList();
+    private final List<Integer> jdkList =
+            List.copyOf(Interval.oneTo(COUNT));
+    private final ImmutableList<Integer> ecList =
+            Interval.oneTo(COUNT).toImmutableList();
 
     @Benchmark
     public boolean jdkAnyMatch()
     {
-        return jdkList.stream().anyMatch(each -> each.equals(test));
+        return jdkList.stream()
+                .anyMatch(each -> each.equals(test));
     }
 
     @Benchmark
     public boolean jdkAllMatch()
     {
-        return jdkList.stream().allMatch(each -> each < test);
+        return jdkList.stream()
+                .allMatch(each -> each < test);
     }
 
     @Benchmark
     public boolean jdkNoneMatch()
     {
-        return jdkList.stream().allMatch(each -> each > test);
+        return jdkList.stream()
+                .allMatch(each -> each > test);
     }
 
     @Benchmark
     public Integer jdkFindFirst()
     {
-        return jdkList.stream().filter(Integer.valueOf(this.test)::equals).findFirst().orElse(null);
+        return jdkList.stream()
+                .filter(each -> each.equals(test))
+                .findFirst()
+                .orElse(null);
     }
 
     @Benchmark
     public long jdkCount()
     {
-        return jdkList.stream().filter(Integer.valueOf(this.test)::equals).count();
+        return jdkList.stream()
+                .filter(each -> each.equals(test))
+                .count();
     }
 
     @Benchmark
     public boolean ecLazyAnySatisfy()
     {
-        return ecList.asLazy().anySatisfy(each -> each.equals(test));
+        return ecList.asLazy()
+                .anySatisfy(each -> each.equals(test));
     }
 
     @Benchmark
     public boolean ecLazyAllSatisfy()
     {
-        return ecList.asLazy().allSatisfy(each -> each < test);
+        return ecList.asLazy()
+                .allSatisfy(each -> each < test);
     }
 
     @Benchmark
     public boolean ecLazyNoneSatisfy()
     {
-        return ecList.asLazy().noneSatisfy(each -> each > test);
+        return ecList.asLazy()
+                .noneSatisfy(each -> each > test);
     }
 
     @Benchmark
     public Integer ecLazyDetect()
     {
-        return ecList.asLazy().detect(each -> each.equals(test));
+        return ecList.asLazy()
+                .detect(each -> each.equals(test));
     }
 
     @Benchmark
     public int ecLazyCount()
     {
-        return ecList.asLazy().count(each -> each.equals(test));
+        return ecList.asLazy()
+                .count(each -> each.equals(test));
     }
 }
