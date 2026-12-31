@@ -66,7 +66,7 @@ public class EscapeAnalysisLazyBenchmark
     public boolean jdkNoneMatch()
     {
         return jdkList.stream()
-                .allMatch(each -> each > test);
+                .noneMatch(each -> each > test);
     }
 
     @Benchmark
