@@ -26,7 +26,7 @@ public class EscapeAnalysisLazyBenchmark
 {
     private static final int COUNT = 1_000;
 
-    @Param({"500"})
+    @Param({"1", "500", "1000"})
     int test;
 
     private final List<Integer> jdkList =
@@ -37,50 +37,57 @@ public class EscapeAnalysisLazyBenchmark
     @Benchmark
     public boolean jdkAnyMatch()
     {
+        Integer parameter = this.test;
         return jdkList.stream()
-                .anyMatch(each -> each.equals(test));
+                .anyMatch(each -> each.equals(parameter));
     }
 
     @Benchmark
     public boolean ecLazyAnySatisfy()
     {
+        Integer parameter = this.test;
         return ecList.asLazy()
-                .anySatisfy(each -> each.equals(test));
+                .anySatisfy(each -> each.equals(parameter));
     }
 
     @Benchmark
     public boolean jdkAllMatch()
     {
+        Integer parameter = this.test;
         return jdkList.stream()
-                .allMatch(each -> each < test);
+                .allMatch(each -> each < parameter);
     }
 
     @Benchmark
     public boolean ecLazyAllSatisfy()
     {
+        Integer parameter = this.test;
         return ecList.asLazy()
-                .allSatisfy(each -> each < test);
+                .allSatisfy(each -> each < parameter);
     }
 
     @Benchmark
     public boolean jdkNoneMatch()
     {
+        Integer parameter = this.test;
         return jdkList.stream()
-                .noneMatch(each -> each > test);
+                .noneMatch(each -> each > parameter);
     }
 
     @Benchmark
     public boolean ecLazyNoneSatisfy()
     {
+        Integer parameter = this.test;
         return ecList.asLazy()
-                .noneSatisfy(each -> each > test);
+                .noneSatisfy(each -> each > parameter);
     }
 
     @Benchmark
     public Integer jdkFindFirst()
     {
+        Integer parameter = this.test;
         return jdkList.stream()
-                .filter(each -> each.equals(test))
+                .filter(each -> each.equals(parameter))
                 .findFirst()
                 .orElse(null);
     }
@@ -88,22 +95,25 @@ public class EscapeAnalysisLazyBenchmark
     @Benchmark
     public Integer ecLazyDetect()
     {
+        Integer parameter = this.test;
         return ecList.asLazy()
-                .detect(each -> each.equals(test));
+                .detect(each -> each.equals(parameter));
     }
 
     @Benchmark
     public long jdkCount()
     {
+        Integer parameter = this.test;
         return jdkList.stream()
-                .filter(each -> each.equals(test))
+                .filter(each -> each.equals(parameter))
                 .count();
     }
 
     @Benchmark
     public int ecLazyCount()
     {
+        Integer parameter = this.test;
         return ecList.asLazy()
-                .count(each -> each.equals(test));
+                .count(each -> each.equals(parameter));
     }
 }
